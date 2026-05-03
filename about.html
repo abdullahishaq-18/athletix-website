@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About the FYP — Athletix</title>
+<meta name="description" content="The story, problem, and technical approach behind Athletix — a Final Year Project at FAST NUCES." />
+<meta name="theme-color" content="#0a0a0c" />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav id="nav">
+  <a class="brand" href="/">
+    <img src="assets/logo.png" alt="Athletix logo" />
+    <span>Athletix</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html#why">Why Athletix</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#team">Team</a>
+    <a href="index.html#download">Download</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="page-hero">
+    <div class="eyebrow">
+      <span class="eyebrow-divider"></span>
+      <span class="eyebrow-text">About the project</span>
+    </div>
+    <h1>A fitness app, built as <em>research</em>.</h1>
+    <p class="lead">Athletix began as a question: can a mobile app actually replace a personal trainer for the average user? The answer, we found, depends on whether the app can <em>see</em>, <em>reason</em>, and <em>adapt</em> the way a human coach would. So we built one that does all three.</p>
+  </section>
+
+  <article class="prose">
+
+    <h2>The problem</h2>
+    <p>In Pakistan, hiring a certified personal trainer typically costs between <strong>PKR 15,000 and PKR 40,000 per month</strong> — far out of reach for most students and young professionals. Even those who can afford one rarely get truly individualized guidance: most trainers reuse the same templates across dozens of clients, with form correction limited to whatever they happen to catch by eye.</p>
+    <p>Existing fitness apps are no better. They hand the user a pre-baked program, ask them to log reps manually, and call it personalization. The form-correction problem is almost always ignored entirely.</p>
+
+    <h2>Our approach</h2>
+    <p>Athletix combines three independently powerful systems into a single mobile experience:</p>
+
+    <h3>1. Computer Vision for posture &amp; form</h3>
+    <p>Using on-device pose estimation, the app extracts joint keypoints in real time as the user performs an exercise. These keypoints feed into a custom-trained model that classifies form deviations — knee valgus during squats, wrist breakdown during presses, hip drop during lunges — and surfaces corrective feedback before the rep is repeated incorrectly.</p>
+
+    <h3>2. RAG-based virtual trainer (Arixa)</h3>
+    <p>Rather than fine-tuning a large language model on fitness data (expensive, hard to update, prone to hallucination), we built a Retrieval-Augmented Generation pipeline. A curated corpus of exercise-science, biomechanics, and nutrition references is embedded into a vector store; user queries retrieve the most relevant chunks, and a generation model produces grounded answers tailored to the user's profile.</p>
+
+    <h3>3. Adaptive personalization</h3>
+    <p>Workout plans are not static. As the user logs sessions, the system tracks volume, intensity, and progression, then adjusts subsequent recommendations — increasing load, swapping exercises, or shifting training emphasis. Nutrition guidance is similarly responsive to the current training phase.</p>
+
+    <h2>Tech stack</h2>
+    <ul>
+      <li><strong>Mobile:</strong> React Native + Expo for cross-platform delivery and rapid iteration.</li>
+      <li><strong>Computer Vision:</strong> Pose estimation models running on-device, with form classifiers trained on annotated exercise footage.</li>
+      <li><strong>RAG pipeline:</strong> Embedding model + vector store + generation model, served from a backend API.</li>
+      <li><strong>Backend:</strong> RESTful service handling user state, plan generation, and the retrieval pipeline.</li>
+      <li><strong>Distribution:</strong> Direct APK delivery via Expo's build artifacts.</li>
+    </ul>
+
+    <h2>Academic context</h2>
+    <p>Athletix is the Final Year Project of three Computer Science students at <strong>FAST NUCES</strong>, supervised by <strong>Dr. Muhammad Amin</strong>. The project explores practical applications of multimodal AI — combining vision, retrieval, and language modeling — within the constraints of a mobile device and a student budget.</p>
+
+    <h2>What's next</h2>
+    <p>The version available for download today is the FYP submission. Planned future directions include expanded exercise coverage for the form analyzer, a richer nutrition database with regional Pakistani cuisine, and a community feature for shared plans. Whether or not those make it into a release depends on time, resources, and whether the project finds a life beyond the FYP defense.</p>
+
+    <p style="margin-top: 50px;"><a href="index.html#download" class="btn btn-primary" style="display:inline-flex;">Download the APK <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></p>
+
+  </article>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="brand">
+        <img src="assets/logo.png" alt="" />
+        <span>Athletix</span>
+      </div>
+      <p>An AI-powered fitness companion built as a Final Year Project at FAST NUCES.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="index.html#why">Why Athletix</a></li>
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#download">Download APK</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Project</h4>
+      <ul>
+        <li><a href="index.html#team">The Team</a></li>
+        <li><a href="about.html">About the FYP</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="legal.html">Privacy &amp; Terms</a></li>
+        <li><a href="legal.html#disclaimer">Disclaimer</a></li>
+        <li><a href="legal.html#credits">Credits</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="uni">FAST NUCES &middot; BS Computer Science &middot; Final Year Project &middot; Supervisor: <span class="accent-text">Dr. Muhammad Amin</span></div>
+    <div class="copy">© 2026 Athletix Team. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
